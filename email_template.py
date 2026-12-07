@@ -1,0 +1,10 @@
+from email.message import EmailMessage
+
+def verification_message(sender, recipient, code):
+    if len(code)!=6 or not code.isascii() or not code.isdigit():
+        raise ValueError('Invalid verification code')
+    msg=EmailMessage()
+    msg['From']=sender; msg['To']=recipient; msg['Subject']='Your CodeCampus verification code'
+    msg.set_content(f'Your CodeCampus verification code is {code}. It expires in 5 minutes. Do not share it. If you did not request this code, ignore this email.')
+    msg.add_alternative(f'''<!doctype html><html lang="en"><body style="margin:0;background:#edf1e9;font-family:Arial,sans-serif;color:#153f32"><table role="presentation" width="100%" cellspacing="0" cellpadding="24"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff;border:1px solid #dce3d9;border-radius:16px;overflow:hidden"><tr><td style="background:#073b2b;padding:26px;color:white;font-size:23px;font-weight:bold"><span style="background:#b8f45a;color:#153f32;padding:8px;border-radius:8px">CC</span> &nbsp;CodeCampus</td></tr><tr><td style="padding:32px;text-align:center"><p style="font-size:12px;letter-spacing:2px;color:#62951c;font-weight:bold">ACCOUNT SECURITY</p><h1 style="font-size:26px;margin:16px 0">Verify your email</h1><p style="font-size:16px;line-height:1.6;color:#52665a">Use the verification code below to continue to CodeCampus.</p><div style="background:#edf5e2;border:1px solid #c5dda8;border-radius:12px;padding:24px 8px;margin:24px 0;font-size:36px;letter-spacing:7px;font-weight:bold;color:#153f32">{code}</div><p style="font-size:14px">This code expires in <strong>5 minutes.</strong></p><p style="font-size:14px;line-height:1.6;color:#52665a">Never share this code with anyone. If you did not request it, you can safely ignore this email.</p></td></tr><tr><td style="background:#f7f8f4;padding:20px;text-align:center;font-size:12px;color:#52665a">Code. Learn. Submit. Improve.<br>CodeCampus SL &bull; Automated security message</td></tr></table></td></tr></table></body></html>''',subtype='html')
+    return msg
